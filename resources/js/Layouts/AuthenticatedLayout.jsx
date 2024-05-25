@@ -42,6 +42,12 @@ export default function AuthenticatedLayout({ user, header, children }) {
                                 >
                                     Пользователи
                                 </NavLink>
+                                <NavLink
+                                    href={route("task.myTasks")}
+                                    active={route().current("task.myTasks")}
+                                >
+                                    Мои задачи
+                                </NavLink>
                             </div>
                         </div>
 

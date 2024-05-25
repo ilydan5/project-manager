@@ -24,9 +24,13 @@ class DatabaseSeeder extends Seeder
             'email_verified_at' => time()
         ]);
 
-        Project::factory()
-            ->count(30)
-            ->hasTasks(30)
-            ->create();
+        User::factory()->create([
+            'id' => 2,
+            'name' => 'Dan',
+            'email' => 'denis@gmail.com',
+            'password' => bcrypt('ched5151!'),
+            'email_verified_at' => time()
+        ]);
+
     }
 }
