@@ -18,16 +18,9 @@ class DatabaseSeeder extends Seeder
 
         User::factory()->create([
             'id' => 1,
-            'name' => 'Zura',
-            'email' => 'zura@example.com',
-            'password' => bcrypt('123.321A'),
-            'email_verified_at' => time()
-        ]);
-        User::factory()->create([
-            'id' => 2,
-            'name' => 'John Smith',
-            'email' => 'john@example.com',
-            'password' => bcrypt('123.321A'),
+            'name' => 'Denis',
+            'email' => 'dan@gmail.com',
+            'password' => bcrypt('ched5151!'),
             'email_verified_at' => time()
         ]);
 

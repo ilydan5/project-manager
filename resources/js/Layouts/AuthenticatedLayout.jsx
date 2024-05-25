@@ -28,19 +28,19 @@ export default function AuthenticatedLayout({ user, header, children }) {
                                     href={route("project.index")}
                                     active={route().current("project.index")}
                                 >
-                                    Projects
+                                    Проекты
                                 </NavLink>
                                 <NavLink
                                     href={route("task.index")}
                                     active={route().current("task.index")}
                                 >
-                                    All Tasks
+                                    Все задачи
                                 </NavLink>
                                 <NavLink
                                     href={route("user.index")}
                                     active={route().current("user.index")}
                                 >
-                                    Users
+                                    Пользователи
                                 </NavLink>
                             </div>
                         </div>

@@ -32,7 +32,7 @@ export default function Create({ auth, projects, users }) {
         </div>
       }
     >
-      <Head title="Tasks" />
+      <Head title="Задачи" />
 
       <div className="py-12">
         <div className="max-w-7xl mx-auto sm:px-6 lg:px-8">
@@ -42,7 +42,7 @@ export default function Create({ auth, projects, users }) {
               className="p-4 sm:p-8 bg-white dark:bg-gray-800 shadow sm:rounded-lg"
             >
               <div>
-                <InputLabel htmlFor="task_project_id" value="Project" />
+                <InputLabel htmlFor="task_project_id" value="Проект" />
 
                 <SelectInput
                   name="project_id"
@@ -50,7 +50,7 @@ export default function Create({ auth, projects, users }) {
                   className="mt-1 block w-full"
                   onChange={(e) => setData("project_id", e.target.value)}
                 >
-                  <option value="">Select Project</option>
+                  <option value="">Выберите проект</option>
                   {projects.data.map((project) => (
                     <option value={project.id} key={project.id}>
                       {project.name}
@@ -61,7 +61,7 @@ export default function Create({ auth, projects, users }) {
                 <InputError message={errors.project_id} className="mt-2" />
               </div>
               <div className="mt-4">
-                <InputLabel htmlFor="task_name" value="Task Name" />
+                <InputLabel htmlFor="task_name" value="Название задачи" />
 
                 <TextInput
                   id="task_name"
@@ -78,7 +78,7 @@ export default function Create({ auth, projects, users }) {
               <div className="mt-4">
                 <InputLabel
                   htmlFor="task_description"
-                  value="Task Description"
+                  value="Описание задачи"
                 />
 
                 <TextAreaInput
@@ -92,7 +92,7 @@ export default function Create({ auth, projects, users }) {
                 <InputError message={errors.description} className="mt-2" />
               </div>
               <div className="mt-4">
-                <InputLabel htmlFor="task_due_date" value="Task Deadline" />
+                <InputLabel htmlFor="task_due_date" value="Срок задачи" />
 
                 <TextInput
                   id="task_due_date"
@@ -106,7 +106,7 @@ export default function Create({ auth, projects, users }) {
                 <InputError message={errors.due_date} className="mt-2" />
               </div>
               <div className="mt-4">
-                <InputLabel htmlFor="task_status" value="Task Status" />
+                <InputLabel htmlFor="task_status" value="Статус задачи" />
 
                 <SelectInput
                   name="status"
@@ -114,17 +114,17 @@ export default function Create({ auth, projects, users }) {
                   className="mt-1 block w-full"
                   onChange={(e) => setData("status", e.target.value)}
                 >
-                  <option value="">Select Status</option>
-                  <option value="pending">Pending</option>
-                  <option value="in_progress">In Progress</option>
-                  <option value="completed">Completed</option>
+                  <option value="">Выберите статус</option>
+                  <option value="pending">На рассмотрении</option>
+                  <option value="in_progress">В прогрессе</option>
+                  <option value="completed">Завершена</option>
                 </SelectInput>
 
                 <InputError message={errors.task_status} className="mt-2" />
               </div>
 
               <div className="mt-4">
-                <InputLabel htmlFor="task_priority" value="Task Priority" />
+                <InputLabel htmlFor="task_priority" value="Приоритет задачи" />
 
                 <SelectInput
                   name="priority"
@@ -132,7 +132,7 @@ export default function Create({ auth, projects, users }) {
                   className="mt-1 block w-full"
                   onChange={(e) => setData("priority", e.target.value)}
                 >
-                  <option value="">Select Priority</option>
+                  <option value="">Выберите приоритет</option>
                   <option value="low">Low</option>
                   <option value="medium">Medium</option>
                   <option value="high">High</option>
@@ -144,7 +144,7 @@ export default function Create({ auth, projects, users }) {
               <div className="mt-4">
                 <InputLabel
                   htmlFor="task_assigned_user"
-                  value="Assigned User"
+                  value="Исполнитель"
                 />
 
                 <SelectInput
@@ -153,7 +153,7 @@ export default function Create({ auth, projects, users }) {
                   className="mt-1 block w-full"
                   onChange={(e) => setData("assigned_user_id", e.target.value)}
                 >
-                  <option value="">Select User</option>
+                  <option value="">Выберите пользователя</option>
                   {users.data.map((user) => (
                     <option value={user.id} key={user.id}>
                       {user.name}
@@ -172,10 +172,10 @@ export default function Create({ auth, projects, users }) {
                   href={route("task.index")}
                   className="bg-gray-100 py-1 px-3 text-gray-800 rounded shadow transition-all hover:bg-gray-200 mr-2"
                 >
-                  Cancel
+                  Отмена
                 </Link>
                 <button className="bg-emerald-500 py-1 px-3 text-white rounded shadow transition-all hover:bg-emerald-600">
-                  Submit
+                  Подтвердить
                 </button>
               </div>
             </form>

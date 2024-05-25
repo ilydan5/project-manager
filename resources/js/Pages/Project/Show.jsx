@@ -22,15 +22,15 @@ export default function Show({auth, project, tasks, queryParams}) {
                             <div className="grid gap-1 grid-cols-2 mt-2">
                                 <div>
                                     <div>
-                                        <label className="font-bold text-lg">Project ID</label>
+                                        <label className="font-bold text-lg">ID проекта</label>
                                         <p className="mt-1">{project.id}</p>
                                     </div>
                                     <div>
-                                        <label className="font-bold text-lg">Project Name</label>
+                                        <label className="font-bold text-lg">Название проекта</label>
                                         <p className="mt-1">{project.name}</p>
                                     </div>
                                     <div className="mt-4">
-                                        <label className="font-bold text-lg">Project Status</label>
+                                        <label className="font-bold text-lg">Статус проекта</label>
                                             <p className="mt-1">
                                                 <span
                                                     className={
@@ -43,26 +43,26 @@ export default function Show({auth, project, tasks, queryParams}) {
                                             </p>
                                     </div>
                                     <div className="mt-4">
-                                        <label className="font-bold text-lg">Created By</label>
+                                        <label className="font-bold text-lg">Создатель</label>
                                         <p className="mt-1">{project.createdBy.name}</p>
                                     </div>                                      
                                 </div>
                                 <div>
                                     <div>
-                                        <label className="font-bold text-lg">Due Date</label>
+                                        <label className="font-bold text-lg">Срок проекта</label>
                                         <p className="mt-1">{project.due_date}</p>
                                     </div>
                                     <div className="mt-4">
-                                        <label className="font-bold text-lg">Create Date</label>
+                                        <label className="font-bold text-lg">Создан</label>
                                         <p className="mt-1">{project.created_at}</p>
                                     </div>
                                     <div className="mt-4">
-                                        <label className="font-bold text-lg">Updated By</label>
+                                        <label className="font-bold text-lg">Обновлен</label>
                                         <p className="mt-1">{project.updatedBy.name}</p>
                                     </div>
                                 </div>
                                 <div className="mt-4">
-                                    <label className="font-bold text-lg">Project Description</label>
+                                    <label className="font-bold text-lg">Описание проекта</label>
                                     <p className="mt-1">{project.description}</p>
                                 </div>
                             </div>

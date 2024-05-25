@@ -43,7 +43,7 @@ export default function TasksTable({
   };
 
   const deleteTask = (task) => {
-    if (!window.confirm("Are you sure you want to delete the task?")) {
+    if (!window.confirm("Вы уверены что хотите удалить задачу?")) {
       return;
     }
     router.delete(route("task.destroy", task.id));
@@ -69,7 +69,7 @@ export default function TasksTable({
                 ID
               </TableHeading>
               {!hideProjectColumn && (
-                <th className="px-3 py-3">Project Name</th>
+                <th className="px-3 py-3">Название проекта</th>
               )}
               <TableHeading
                 name="name"
@@ -77,7 +77,7 @@ export default function TasksTable({
                 sort_direction={queryParams.sort_direction}
                 sortChanged={sortChanged}
               >
-                Name
+                Название
               </TableHeading>
 
               <TableHeading
@@ -86,7 +86,7 @@ export default function TasksTable({
                 sort_direction={queryParams.sort_direction}
                 sortChanged={sortChanged}
               >
-                Status
+                Статус
               </TableHeading>
 
               <TableHeading
@@ -95,7 +95,7 @@ export default function TasksTable({
                 sort_direction={queryParams.sort_direction}
                 sortChanged={sortChanged}
               >
-                Create Date
+                Создан
               </TableHeading>
 
               <TableHeading
@@ -104,10 +104,10 @@ export default function TasksTable({
                 sort_direction={queryParams.sort_direction}
                 sortChanged={sortChanged}
               >
-                Due Date
+                Срок задачи
               </TableHeading>
-              <th className="px-3 py-3">Created By</th>
-              <th className="px-3 py-3 text-right">Actions</th>
+              <th className="px-3 py-3">Создатель</th>
+              <th className="px-3 py-3 text-right"></th>
             </tr>
           </thead>
           <thead className="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400 border-b-2 border-gray-500">
@@ -118,7 +118,7 @@ export default function TasksTable({
                 <TextInput
                   className="w-full"
                   defaultValue={queryParams.name}
-                  placeholder="Task Name"
+                  placeholder="Название задачи"
                   onBlur={(e) => searchFieldChanged("name", e.target.value)}
                   onKeyPress={(e) => onKeyPress("name", e)}
                 />
@@ -129,10 +129,10 @@ export default function TasksTable({
                   defaultValue={queryParams.status}
                   onChange={(e) => searchFieldChanged("status", e.target.value)}
                 >
-                  <option value="">Select Status</option>
-                  <option value="pending">Pending</option>
-                  <option value="in_progress">In Progress</option>
-                  <option value="completed">Completed</option>
+                  <option value="">Выберите статус</option>
+                  <option value="pending">На рассмотрении</option>
+                  <option value="in_progress">В прогрессе</option>
+                  <option value="completed">Завершена</option>
                 </SelectInput>
               </th>
               <th className="px-3 py-3"></th>
@@ -172,13 +172,13 @@ export default function TasksTable({
                     href={route("task.edit", task.id)}
                     className="font-medium text-blue-600 dark:text-blue-500 hover:underline mx-1"
                   >
-                    Edit
+                    Изменить
                   </Link>
                   <button
                     onClick={(e) => deleteTask(task)}
                     className="font-medium text-red-600 dark:text-red-500 hover:underline mx-1"
                   >
-                    Delete
+                    Удалить
                   </button>
                 </td>
               </tr>

@@ -26,12 +26,12 @@ export default function Create({auth}) {
             header={
                 <div className="flex justify-between items-center">
                     <h2 className="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-                        Create new Project
+                        Создать новый проект
                     </h2>
                 </div>
             }
         >
-            <Head title="Projects" />
+            <Head title="Проекты" />
 
             <div className="py-12">
                 <div className="max-w-7xl mx-auto sm:px-6 lg:px-8">
@@ -39,7 +39,7 @@ export default function Create({auth}) {
                         <div className="p-6 text-gray-900 dark:text-gray-100">
                             <form onSubmit={onSubmit} className="p-4 sm:p-8 bg-white dark:bg-gray-800 shadow sm:rounded-lg"> 
                                 <div className="mt-4">
-                                    <InputLabel htmlFor="project_name" value="Project Name" />
+                                    <InputLabel htmlFor="project_name" value="Название проекта" />
 
                                     <TextInput
                                         id="project_name"
@@ -56,7 +56,7 @@ export default function Create({auth}) {
                                 <div className="mt-4">
                                     <InputLabel
                                         htmlFor="project_description"
-                                        value="Project Description"
+                                        value="Описание проекта"
                                     />
 
                                     <TextAreaInput
@@ -72,7 +72,7 @@ export default function Create({auth}) {
                                 <div className="mt-4">
                                     <InputLabel
                                         htmlFor="project_due_date"
-                                        value="Project Deadline"
+                                        value="Срок проекта"
                                     />
 
                                     <TextInput
@@ -87,7 +87,7 @@ export default function Create({auth}) {
                                     <InputError message={errors.due_date} className="mt-2" />
                                 </div>
                                 <div className="mt-4">
-                                    <InputLabel htmlFor="project_status" value="Project Status" />
+                                    <InputLabel htmlFor="project_status" value="Статус проекта" />
 
                                     <SelectInput
                                         name="status"
@@ -95,10 +95,10 @@ export default function Create({auth}) {
                                         className="mt-1 block w-full"
                                         onChange={(e) => setData("status", e.target.value)}
                                     >
-                                        <option value="">Select Status</option>
-                                        <option value="pending">Pending</option>
-                                        <option value="in_progress">In Progress</option>
-                                        <option value="completed">Completed</option>
+                                        <option value="">Выберите статус</option>
+                                        <option value="pending">На рассмотрении</option>
+                                        <option value="in_progress">В прогрессе</option>
+                                        <option value="completed">Завершен</option>
                                     </SelectInput>
 
                                     <InputError message={errors.project_status} className="mt-2" />
@@ -108,10 +108,10 @@ export default function Create({auth}) {
                                         href={route("project.index")}
                                         className="bg-gray-100 py-1 px-3 text-gray-800 rounded shadow transition-all hover:bg-gray-200 mr-2"
                                     >
-                                        Cancel
+                                        Отменить
                                     </Link>
                                     <button className="bg-emerald-500 py-1 px-3 text-white rounded shadow transition-all hover:bg-emerald-600">
-                                        Submit
+                                        Подтвердить
                                     </button>
                                 </div>   
                             </form>                        

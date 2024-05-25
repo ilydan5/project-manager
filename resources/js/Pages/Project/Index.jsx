@@ -53,18 +53,18 @@ export default function Index({ auth, projects, queryParams = null, success }) {
             header={
                 <div className="flex justify-between items-center">
                     <h2 className="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-                        Projects
+                        Проекты
                     </h2>
                     <Link
                         href={route("project.create")}
                         className="bg-emerald-500 py-1 px-3 text-white rounded shadow transition-all hover:bg-emerald-600"
                     >
-                        Add new
+                        Добавить
                     </Link>
                 </div>
             }
         >
-            <Head title="Projects" />
+            <Head title="Проекты" />
 
             <div className="b">
 
@@ -96,7 +96,7 @@ export default function Index({ auth, projects, queryParams = null, success }) {
                                                 sort_direction={queryParams.sort_direction}
                                                 sortChanged={sortChanged}
                                             >
-                                                Name
+                                                Название
                                             </TableHeading>
                                             <TableHeading
                                                 name="status"
@@ -104,7 +104,7 @@ export default function Index({ auth, projects, queryParams = null, success }) {
                                                 sort_direction={queryParams.sort_direction}
                                                 sortChanged={sortChanged}
                                             >
-                                                Status
+                                                Статус
                                             </TableHeading>
                                             <TableHeading
                                                 name="created_at"
@@ -112,7 +112,7 @@ export default function Index({ auth, projects, queryParams = null, success }) {
                                                 sort_direction={queryParams.sort_direction}
                                                 sortChanged={sortChanged}
                                             >
-                                                Create Date
+                                                Создан
                                             </TableHeading>
                                             <TableHeading
                                                 name="due_date"
@@ -120,10 +120,10 @@ export default function Index({ auth, projects, queryParams = null, success }) {
                                                 sort_direction={queryParams.sort_direction}
                                                 sortChanged={sortChanged}
                                             >
-                                                Due Date
+                                                Срок проекта
                                             </TableHeading>
-                                            <th className="px-3 py-3">Created By</th>
-                                            <th className="px-3 py-3 text-right">Actions</th>
+                                            <th className="px-3 py-3">Создатель</th>
+                                            <th className="px-3 py-3 text-right"></th>
                                         </tr>
                                     </thead>
                                     <thead className="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400 border-b-2 border-gray-500">
@@ -133,7 +133,7 @@ export default function Index({ auth, projects, queryParams = null, success }) {
                                                 <TextInput
                                                 className="w_full"
                                                 defaultValue={queryParams.name}
-                                                placeholder="Project Name"
+                                                placeholder="Название проекта"
                                                 onBlur={e => searchFieldChanged('name', e.target.value)}
                                                 onKeyPress={e => onKeyPress('name', e)} 
                                                 />
@@ -144,10 +144,10 @@ export default function Index({ auth, projects, queryParams = null, success }) {
                                                 defaultValue={queryParams.status}
                                                 onChange={e => searchFieldChanged('status', e.target.value)}
                                                 >
-                                                    <option value="">Select Status</option>
-                                                    <option value="pending">Pending</option>
-                                                    <option value="in_progress">In Progress</option>
-                                                    <option value="completed">Completed</option>
+                                                    <option value="">Выберите статус</option>
+                                                    <option value="pending">На рассмотрении</option>
+                                                    <option value="in_progress">В прогрессе</option>
+                                                    <option value="completed">Завершен</option>
                                                 </SelectInput>
                                             </th>
                                             <th className="px-3 py-3"></th>
@@ -178,18 +178,18 @@ export default function Index({ auth, projects, queryParams = null, success }) {
                                                 <td className="px-3 py-3 text-nowrap">{project.created_at}</td>
                                                 <td className="px-3 py-3 text-nowrap">{project.due_date}</td>
                                                 <td className="px-3 py-3">{project.createdBy.name}</td>
-                                                <td className="px-3 py-2 text-nowrap">
+                                                <td className="px-3 py-2">
                                                     <Link
                                                         href={route("project.edit", project.id)}
                                                         className="font-medium text-blue-600 dark:text-blue-500 hover:underline mx-1"
                                                     >
-                                                        Edit
+                                                        Изменить
                                                     </Link>
                                                     <button
                                                         onClick={e => deleteProject(project)}
                                                         className="font-medium text-red-600 dark:text-red-500 hover:underline mx-1"
                                                     >
-                                                        Delete
+                                                        Удалить
                                                     </button>
                                                 </td>
                                             </tr>
