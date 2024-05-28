@@ -3,6 +3,8 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
 
 class UpdateTaskRequest extends FormRequest
 {
@@ -32,10 +34,7 @@ class UpdateTaskRequest extends FormRequest
                 'required',
                 Rule::in(['pending', 'in_progress', 'completed'])
             ],
-            'priority' => [
-                'required',
-                Rule::in(['low', 'medium', 'high'])
-            ]
+            'priority_id' => ['required', 'exists:priorities,id']
         ];
     }
 }

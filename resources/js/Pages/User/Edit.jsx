@@ -6,10 +6,11 @@ import TextInput from "@/Components/TextInput";
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
 import { Head, Link, useForm } from "@inertiajs/react";
 
-export default function Create({ auth, user }) {
+export default function Create({ auth, user, positions }) {
   const { data, setData, post, errors, reset } = useForm({
     name: user.name || "",
     email: user.email || "",
+    position_id: user.position_id || "",
     password: "",
     password_confirmation: "",
     _method: "PUT",
@@ -69,6 +70,27 @@ export default function Create({ auth, user }) {
                 />
 
                 <InputError message={errors.email} className="mt-2" />
+              </div>
+
+              <div>
+                <InputLabel htmlFor="user_position_id" value="Должность" />
+
+                <SelectInput
+                  name="position_id"
+                  id="user_position_id"
+                  value={data.position_id}
+                  className="mt-1 block w-full"
+                  onChange={(e) => setData("position_id", e.target.value)}
+                >
+                  <option value="">Выберите должность</option>
+                  {positions.data.map((position) => (
+                    <option value={position.id} key={position.id}>
+                      {position.name}
+                    </option>
+                  ))}
+                </SelectInput>
+
+                <InputError message={errors.position_id} className="mt-2" />
               </div>
 
               <div className="mt-4">

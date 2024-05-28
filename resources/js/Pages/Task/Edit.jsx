@@ -6,14 +6,14 @@ import TextInput from "@/Components/TextInput";
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
 import { Head, Link, useForm } from "@inertiajs/react";
 
-export default function Create({ auth, task, projects, users }) {
+export default function Create({ auth, task, projects, users, priorities }) {
   const { data, setData, post, errors, reset } = useForm({
     name: task.name || "",
     status: task.status || "",
     description: task.description || "",
     due_date: task.due_date || "",
     project_id: task.project_id || "",
-    priority: task.priority || "",
+    priority_id: task.priority_id || "",
     assigned_user_id: task.assigned_user_id || "",
     _method: "PUT",
   });
@@ -134,22 +134,24 @@ export default function Create({ auth, task, projects, users }) {
               </div>
 
               <div className="mt-4">
-                <InputLabel htmlFor="task_priority" value="Task Priority" />
+                <InputLabel htmlFor="task_priority_id" value="Приоритет задачи" />
 
                 <SelectInput
-                  name="priority"
-                  id="task_priority"
-                  value={data.priority}
+                  name="priority_id"
+                  id="task_priority_id"
+                  value={data.priority_id}
                   className="mt-1 block w-full"
-                  onChange={(e) => setData("priority", e.target.value)}
+                  onChange={(e) => setData("priority_id", e.target.value)}
                 >
                   <option value="">Выберите приоритет</option>
-                  <option value="low">Low</option>
-                  <option value="medium">Medium</option>
-                  <option value="high">High</option>
+                  {priorities.data.map((priority) => (
+                    <option value={priority.id} key={priority.id}>
+                      {priority.name}
+                    </option>
+                  ))}
                 </SelectInput>
 
-                <InputError message={errors.priority} className="mt-2" />
+                <InputError message={errors.priority_id} className="mt-2" />
               </div>
 
               <div className="mt-4">

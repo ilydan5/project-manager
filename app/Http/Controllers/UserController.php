@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Resources\UserCrudResource;
 use App\Models\User;
+use App\Http\Resources\PositionResource;
+use App\Models\Position;
 use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateUserRequest;
 
@@ -42,7 +44,11 @@ class UserController extends Controller
      */
     public function create()
     {
-        return inertia("User/Create");
+        $positions = Position::query()->orderBy('name', 'asc')->get();
+
+        return inertia("User/Create", [
+            'positions' => PositionResource::collection($positions)
+        ]);
     }
 
     /**
@@ -56,7 +62,7 @@ class UserController extends Controller
         User::create($data);
 
         return to_route('user.index')
-            ->with('success', 'User was created');
+            ->with('success', 'Пользователь был создан');
     }
 
     /**
@@ -72,8 +78,11 @@ class UserController extends Controller
      */
     public function edit(User $user)
     {
+        $positions = Position::query()->orderBy('name', 'asc')->get();
+
         return inertia('User/Edit', [
             'user' => new UserCrudResource($user),
+            'positions' => PositionResource::collection($positions)
         ]);
     }
 
@@ -92,7 +101,7 @@ class UserController extends Controller
         $user->update($data);
 
         return to_route('user.index')
-            ->with('success', "User \"$user->name\" was updated");
+            ->with('success', "Пользователь \"$user->name\" был обновлён");
     }
 
     /**
@@ -103,6 +112,6 @@ class UserController extends Controller
         $name = $user->name;
         $user->delete();
         return to_route('user.index')
-            ->with('success', "User \"$name\" was deleted");
+            ->with('success', "Пользователь \"$name\" был удалён");
     }
 }

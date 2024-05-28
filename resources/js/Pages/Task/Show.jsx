@@ -57,14 +57,7 @@ export default function Show({ auth, task }) {
                   <div className="mt-4">
                     <label className="font-bold text-lg">Приоритет задачи</label>
                     <p className="mt-1">
-                      <span
-                        className={
-                          "px-2 py-1 rounded text-white " +
-                          TASK_PRIORITY_CLASS_MAP[task.priority]
-                        }
-                      >
-                        {TASK_PRIORITY_TEXT_MAP[task.priority]}
-                      </span>
+                      {task.priority.name}
                     </p>
                   </div>
                   <div className="mt-4">

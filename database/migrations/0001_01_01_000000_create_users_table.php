@@ -11,12 +11,26 @@ return new class extends Migration
      */
     public function up(): void
     {
+        Schema::create('priorities', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->timestamps();
+        });
+
+        Schema::create('positions', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->foreignId('priority_id')->constrained('priorities');
+            $table->timestamps();
+        });
+
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->foreignId('position_id')->constrained('positions');
             $table->rememberToken();
             $table->timestamps();
         });
@@ -45,5 +59,7 @@ return new class extends Migration
         Schema::dropIfExists('users');
         Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');
+        Schema::dropIfExists('positions');
+        Schema::dropIfExists('priorities');
     }
 };

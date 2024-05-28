@@ -4,16 +4,35 @@ import SelectInput from "@/Components/SelectInput";
 import TextAreaInput from "@/Components/TextAreaInput";
 import TextInput from "@/Components/TextInput";
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
+import axios from 'axios';
+import { useState, useEffect } from 'react';
 import { Head, Link, useForm } from "@inertiajs/react";
 
-export default function Create({ auth, projects, users }) {
+export default function Create({ auth, projects, users, priorities }) {
   const { data, setData, post, errors, reset } = useForm({
     image: "",
     name: "",
     status: "",
     description: "",
+    priority_id: "",
     due_date: "",
   });
+
+  // const [filteredUsers, setFilteredUsers] = useState(users.data);
+
+  // useEffect(() => {
+  //   if (data.priority_id) {
+  //     axios.get(`/task/create`)
+  //       .then(response => {
+  //         setFilteredUsers(response.data.data);
+  //       })
+  //       .catch(error => {
+  //         console.error('Error fetching users:', error);
+  //       });
+  //   } else {
+  //     setFilteredUsers(users.data);
+  //   }
+  // }, [data.priority_id]);
 
   const onSubmit = (e) => {
     e.preventDefault();
@@ -27,7 +46,7 @@ export default function Create({ auth, projects, users }) {
       header={
         <div className="flex justify-between items-center">
           <h2 className="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            Create new Task
+            Создать новую задачу
           </h2>
         </div>
       }
@@ -124,21 +143,23 @@ export default function Create({ auth, projects, users }) {
               </div>
 
               <div className="mt-4">
-                <InputLabel htmlFor="task_priority" value="Приоритет задачи" />
+                <InputLabel htmlFor="task_priority_id" value="Приоритет задачи" />
 
                 <SelectInput
-                  name="priority"
-                  id="task_priority"
+                  name="priority_id"
+                  id="task_priority_id"
                   className="mt-1 block w-full"
-                  onChange={(e) => setData("priority", e.target.value)}
+                  onChange={(e) => setData("priority_id", e.target.value)}
                 >
                   <option value="">Выберите приоритет</option>
-                  <option value="low">Low</option>
-                  <option value="medium">Medium</option>
-                  <option value="high">High</option>
+                  {priorities.data.map((priority) => (
+                    <option value={priority.id} key={priority.id}>
+                      {priority.name}
+                    </option>
+                  ))}
                 </SelectInput>
 
-                <InputError message={errors.priority} className="mt-2" />
+                <InputError message={errors.priority_id} className="mt-2" />
               </div>
 
               <div className="mt-4">

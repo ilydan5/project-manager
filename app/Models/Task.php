@@ -13,7 +13,7 @@ class Task extends Model
         'name',
         'description',
         'status',
-        'priority',
+        'priority_id',
         'due_date',
         'assigned_user_id',
         'created_by',
@@ -24,6 +24,11 @@ class Task extends Model
     public function project()
     {
         return $this->belongsTo(Project::class);
+    }
+
+    public function priority()
+    {
+        return $this->belongsTo(Priority::class);
     }
 
     public function assignedUser()

@@ -32,10 +32,7 @@ class StoreTaskRequest extends FormRequest
                 'required',
                 Rule::in(['pending', 'in_progress', 'completed'])
             ],
-            'priority' => [
-                'required',
-                Rule::in(['low', 'medium', 'high'])
-            ]
+            'priority_id' => ['required', 'exists:priorities,id']
         ];
     }
 }

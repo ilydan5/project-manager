@@ -5,8 +5,10 @@ namespace App\Http\Controllers;
 use App\Http\Resources\ProjectResource;
 use App\Http\Resources\TaskResource;
 use App\Http\Resources\UserResource;
+use App\Http\Resources\PriorityResource;
 use App\Models\Project;
 use App\Models\Task;
+use App\Models\Priority;
 use App\Http\Requests\StoreTaskRequest;
 use App\Http\Requests\UpdateTaskRequest;
 use App\Models\User;
@@ -50,11 +52,20 @@ class TaskController extends Controller
     public function create()
     {
         $projects = Project::query()->orderBy('name', 'asc')->get();
-        $users = User::query()->orderBy('name', 'asc')->get();
+        $priorities = Priority::query()->orderBy('name', 'asc')->get();
+        $priorityId = request()->query('priority_id');
+
+        if ($priorityId) {
+            // Assuming you have a relationship defined in the User model to filter by priority
+            $users = User::query()->where('priority_id', $priorityId)->orderBy('name', 'asc')->get();
+        } else {
+            $users = User::query()->orderBy('name', 'asc')->get();
+        }
 
         return inertia("Task/Create", [
             'projects' => ProjectResource::collection($projects),
             'users' => UserResource::collection($users),
+            'priorities' => PriorityResource::collection($priorities)
         ]);
     }
 
@@ -71,7 +82,7 @@ class TaskController extends Controller
         Task::create($data);
 
         return to_route('task.index')
-            ->with('success', 'Task was created');
+            ->with('success', 'Задача была создана');
     }
 
     /**
@@ -91,11 +102,13 @@ class TaskController extends Controller
     {
         $projects = Project::query()->orderBy('name', 'asc')->get();
         $users = User::query()->orderBy('name', 'asc')->get();
+        $priorities = Priority::query()->orderBy('name', 'asc')->get();
 
         return inertia("Task/Edit", [
             'task' => new TaskResource($task),
             'projects' => ProjectResource::collection($projects),
             'users' => UserResource::collection($users),
+            'priorities' => PriorityResource::collection($priorities),
         ]);
     }
 
@@ -111,7 +124,7 @@ class TaskController extends Controller
         $task->update($data);
 
         return to_route('task.index')
-            ->with('success', "Task \"$task->name\" was updated");
+            ->with('success', "Задача \"$task->name\" была обновлена");
     }
 
     /**
@@ -123,7 +136,7 @@ class TaskController extends Controller
         $task->delete();
         
         return to_route('task.index')
-            ->with('success', "Task \"$name\" was deleted");
+            ->with('success', "Задача \"$name\" была удалена");
     }
 
     public function myTasks()

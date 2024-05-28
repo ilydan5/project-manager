@@ -55,7 +55,7 @@ class ProjectController extends Controller
         $data['updated_by'] = Auth::id();
         Project::create($data);
         
-        return to_route('project.index')->with('success', 'Project was created');
+        return to_route('project.index')->with('success', 'Проект был создан');
     }
 
     /**
@@ -105,7 +105,7 @@ class ProjectController extends Controller
         $project->update($data);
 
         return to_route('project.index')
-            ->with('success', "Project \"$project->name\" was updated");
+            ->with('success', "Проект \"$project->name\" был обновлён");
     }
 
     /**
@@ -119,6 +119,6 @@ class ProjectController extends Controller
             Storage::disk('public')->deleteDirectory(dirname($project->image_path));
         }
         return to_route('project.index')
-            ->with('success', "Project \"$name\" was deleted");
+            ->with('success', "Проект \"$name\" был удалён");
     }
 }

@@ -21,6 +21,8 @@ class UserCrudResource extends JsonResource
             "id" => $this->id,
             "name" => $this->name,
             "email" => $this->email,
+            "position_id" => $this->position_id,
+            'position' => new PositionResource($this->position),
             'created_at' => (new Carbon($this->created_at))->format('Y-m-d H:i:s'),
         ];
     }
