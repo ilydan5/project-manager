@@ -6,9 +6,11 @@ use App\Http\Resources\ProjectResource;
 use App\Http\Resources\TaskResource;
 use App\Http\Resources\UserResource;
 use App\Http\Resources\PriorityResource;
+use App\Http\Resources\PositionResource;
 use App\Models\Project;
 use App\Models\Task;
 use App\Models\Priority;
+use App\Models\Position;
 use App\Http\Requests\StoreTaskRequest;
 use App\Http\Requests\UpdateTaskRequest;
 use App\Models\User;
@@ -54,10 +56,11 @@ class TaskController extends Controller
         $projects = Project::query()->orderBy('name', 'asc')->get();
         $priorities = Priority::query()->orderBy('name', 'asc')->get();
         $priorityId = request()->query('priority_id');
+        $positionId = Position::query()->where('priority_id', $priorityId)->get();
 
-        if ($priorityId) {
+        if (request("priority_id")) {
             // Assuming you have a relationship defined in the User model to filter by priority
-            $users = User::query()->where('priority_id', $priorityId)->orderBy('name', 'asc')->get();
+            $users = User::query()->where('position_id', $priorityId)->orderBy('name', 'asc')->get();
         } else {
             $users = User::query()->orderBy('name', 'asc')->get();
         }
@@ -65,7 +68,8 @@ class TaskController extends Controller
         return inertia("Task/Create", [
             'projects' => ProjectResource::collection($projects),
             'users' => UserResource::collection($users),
-            'priorities' => PriorityResource::collection($priorities)
+            'priorities' => PriorityResource::collection($priorities),
+            'queryParams' => request()->query() ?: null,
         ]);
     }
 
@@ -101,14 +105,23 @@ class TaskController extends Controller
     public function edit(Task $task)
     {
         $projects = Project::query()->orderBy('name', 'asc')->get();
-        $users = User::query()->orderBy('name', 'asc')->get();
         $priorities = Priority::query()->orderBy('name', 'asc')->get();
+        $priorityId = request()->query('priority_id');
+        $positionId = Position::query()->where('priority_id', $priorityId)->get();
+
+        if (request("priority_id")) {
+            // Assuming you have a relationship defined in the User model to filter by priority
+            $users = User::query()->where('position_id', $priorityId)->orderBy('name', 'asc')->get();
+        } else {
+            $users = User::query()->orderBy('name', 'asc')->get();
+        }
 
         return inertia("Task/Edit", [
             'task' => new TaskResource($task),
             'projects' => ProjectResource::collection($projects),
             'users' => UserResource::collection($users),
             'priorities' => PriorityResource::collection($priorities),
+            'queryParams' => request()->query() ?: null,
         ]);
     }
 

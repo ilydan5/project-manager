@@ -4,11 +4,9 @@ import SelectInput from "@/Components/SelectInput";
 import TextAreaInput from "@/Components/TextAreaInput";
 import TextInput from "@/Components/TextInput";
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
-import axios from 'axios';
-import { useState, useEffect } from 'react';
-import { Head, Link, useForm } from "@inertiajs/react";
+import { Head, Link, useForm, router } from "@inertiajs/react";
 
-export default function Create({ auth, projects, users, priorities }) {
+export default function Create({ auth, projects, users, priorities, queryParams = null }) {
   const { data, setData, post, errors, reset } = useForm({
     image: "",
     name: "",
@@ -17,6 +15,26 @@ export default function Create({ auth, projects, users, priorities }) {
     priority_id: "",
     due_date: "",
   });
+
+  queryParams = queryParams || {};
+  const getByPriority = (name, value) => {
+    setData(name, value);  // Update the form state with the selected priority
+
+    if (value) {
+      queryParams[name] = value;
+    } else {
+      delete queryParams[name];
+    }
+
+    router.get(route("task.create"), queryParams, {
+      replace: true,
+      preserveState: true,
+      preserveScroll: true,
+      onSuccess: page => {
+        setData('priority_id', value);  // Maintain the priority_id in the form state
+      }
+    });
+  };
 
   // const [filteredUsers, setFilteredUsers] = useState(users.data);
 
@@ -149,7 +167,7 @@ export default function Create({ auth, projects, users, priorities }) {
                   name="priority_id"
                   id="task_priority_id"
                   className="mt-1 block w-full"
-                  onChange={(e) => setData("priority_id", e.target.value)}
+                  onChange={(e) => getByPriority("priority_id", e.target.value)}
                 >
                   <option value="">Выберите приоритет</option>
                   {priorities.data.map((priority) => (
