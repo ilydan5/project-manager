@@ -94,8 +94,11 @@ class TaskController extends Controller
      */
     public function show(Task $task)
     {
+        $task->load('comments.user');
+
         return inertia('Task/Show', [
             'task' => new TaskResource($task),
+            'comments' => $task->comments,
         ]);
     }
 

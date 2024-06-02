@@ -21,6 +21,11 @@ class Task extends Model
         'project_id',
     ];
 
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
+
     public function project()
     {
         return $this->belongsTo(Project::class);
