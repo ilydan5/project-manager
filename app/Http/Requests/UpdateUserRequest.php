@@ -36,6 +36,7 @@ class UpdateUserRequest extends FormRequest
                 'confirmed',
                 Password::min(8)->letters()->symbols(),
             ],
+            'position_id' => ['nullable', 'exists:positions,id']
         ];
     }
 }
