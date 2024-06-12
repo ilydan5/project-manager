@@ -38,12 +38,13 @@ export default function Show({ auth, task, comments }) {
           <h2 className="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
             {`Задача "${task.name}"`}
           </h2>
+          {auth.user.role === ("admin" || "project_manager") && (
           <Link
             href={route("task.edit", task.id)}
             className="bg-emerald-500 py-1 px-3 text-white rounded shadow transition-all hover:bg-emerald-600"
           >
             Изменить
-          </Link>
+          </Link>)}
         </div>
       }
     >
@@ -87,6 +88,10 @@ export default function Show({ auth, task, comments }) {
                     <label className="font-bold text-lg">Создатель</label>
                     <p className="mt-1">{task.createdBy.name}</p>
                   </div>
+                  <div className="mt-4">
+                    <label className="font-bold text-lg">Исполнитель</label>
+                    <p className="mt-1">{task.assignedUser.name}</p>
+                  </div>
                 </div>
                 <div>
                   <div>
@@ -105,16 +110,16 @@ export default function Show({ auth, task, comments }) {
                     <label className="font-bold text-lg">Проект</label>
                     <p className="mt-1">
                       <Link
-                        href={route("project.show", task.project.id)}
+                        href={route("project.show", task.sprint.project.id)}
                         className="hover:underline"
                       >
-                        {task.project.name}
+                        {task.sprint.project.name}
                       </Link>
                     </p>
                   </div>
                   <div className="mt-4">
-                    <label className="font-bold text-lg">Исполнитель</label>
-                    <p className="mt-1">{task.assignedUser.name}</p>
+                    <label className="font-bold text-lg">Спринт</label>
+                    <p className="mt-1">{task.sprint.name}</p>
                   </div>
                 </div>
               </div>

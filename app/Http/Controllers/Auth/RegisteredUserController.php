@@ -12,15 +12,22 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Inertia\Inertia;
 use Inertia\Response;
+use App\Http\Resources\PositionResource;
+use App\Models\Position;
+use Illuminate\Validation\Rule;
 
 class RegisteredUserController extends Controller
 {
     /**
      * Display the registration view.
      */
-    public function create(): Response
+    public function create()
     {
-        return Inertia::render('Auth/Register');
+        $positions = Position::query()->orderBy('name', 'asc')->get();
+
+        return inertia("Auth/Register", [
+            'positions' => PositionResource::collection($positions)
+        ]);
     }
 
     /**
@@ -34,12 +41,21 @@ class RegisteredUserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|lowercase|email|max:255|unique:'.User::class,
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'role' => [
+                'required',
+                Rule::in(['admin', 'project_manager', 'developer'])
+            ],
+            'position_id' => ['nullable', 'exists:positions,id']
         ]);
+
+        $data['email_verified_at'] = time();
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            "role" => $request->role,
+            "position_id" => $request->position_id,
         ]);
 
         event(new Registered($user));

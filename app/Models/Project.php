@@ -11,9 +11,14 @@ class Project extends Model
 
     protected $fillable = ['name', 'description', 'status', 'due_date', 'created_by', 'updated_by'];
 
-    public function tasks()
+    // public function tasks()
+    // {
+    //     return $this->hasMany(Task::class);
+    // }
+
+    public function sprints()
     {
-        return $this->hasMany(Task::class);
+        return $this->hasMany(Sprint::class);
     }
 
     public function createdBy()

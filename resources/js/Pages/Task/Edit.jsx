@@ -6,13 +6,14 @@ import TextInput from "@/Components/TextInput";
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
 import { Head, Link, useForm, router } from "@inertiajs/react";
 
-export default function Create({ auth, task, projects, users, priorities, queryParams = null }) {
+export default function Create({ auth, task, projects, sprints, users, priorities, queryParams = null }) {
   const { data, setData, post, errors, reset } = useForm({
     name: task.name || "",
     status: task.status || "",
     description: task.description || "",
     due_date: task.due_date || "",
-    project_id: task.project_id || "",
+    sprint_id: task.sprint_id || "",
+    project_id: task.sprint ? task.sprint.project_id : "",
     priority_id: task.priority_id || "",
     assigned_user_id: task.assigned_user_id || "",
     _method: "PUT",
@@ -34,6 +35,25 @@ export default function Create({ auth, task, projects, users, priorities, queryP
       preserveScroll: true,
       onSuccess: page => {
         setData('priority_id', value);  // Maintain the priority_id in the form state
+      }
+    });
+  };
+
+  const getByProject = (name, value) => {
+    setData(name, value);  // Update the form state with the selected priority
+
+    if (value) {
+      queryParams[name] = value;
+    } else {
+      delete queryParams[name];
+    }
+
+    router.get(route("task.edit", task.id), queryParams, {
+      replace: true,
+      preserveState: true,
+      preserveScroll: true,
+      onSuccess: page => {
+        setData('project_id', value);  // Maintain the priority_id in the form state
       }
     });
   };
@@ -64,11 +84,6 @@ export default function Create({ auth, task, projects, users, priorities, queryP
               onSubmit={onSubmit}
               className="p-4 sm:p-8 bg-white dark:bg-gray-800 shadow sm:rounded-lg"
             >
-              {task.image_path && (
-                <div className="mb-4">
-                  <img src={task.image_path} className="w-64" />
-                </div>
-              )}
               <div>
                 <InputLabel htmlFor="task_project_id" value="Проект" />
 
@@ -77,7 +92,7 @@ export default function Create({ auth, task, projects, users, priorities, queryP
                   id="task_project_id"
                   value={data.project_id}
                   className="mt-1 block w-full"
-                  onChange={(e) => setData("project_id", e.target.value)}
+                  onChange={(e) => getByProject("project_id", e.target.value)}
                 >
                   <option value="">Выберите проект</option>
                   {projects.data.map((project) => (
@@ -88,6 +103,26 @@ export default function Create({ auth, task, projects, users, priorities, queryP
                 </SelectInput>
 
                 <InputError message={errors.project_id} className="mt-2" />
+              </div>
+              <div>
+                <InputLabel htmlFor="task_sprint_id" value="Спринт" />
+
+                <SelectInput
+                    name="sprint_id"
+                    id="task_sprint_id"
+                    className="mt-1 block w-full"
+                    value={data.sprint_id}
+                    onChange={(e) => setData("sprint_id", e.target.value)}
+                >
+                    <option value="">Выберите спринт</option>
+                    {sprints.data.map((sprint) => (
+                        <option value={sprint.id} key={sprint.id}>
+                            {sprint.name}
+                        </option>
+                    ))}
+                </SelectInput>
+
+                <InputError message={errors.sprint_id} className="mt-2" />
               </div>
               <div className="mt-4">
                 <InputLabel htmlFor="task_name" value="Название задачи" />

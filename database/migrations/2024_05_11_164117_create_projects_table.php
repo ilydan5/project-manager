@@ -17,7 +17,18 @@ return new class extends Migration
             $table->longText('description')->nullable();
             $table->timestamp('due_date')->nullable();
             $table->string('status');
-            $table->string('image_path')->nullable();
+            $table->foreignId('created_by')->constrained('users');
+            $table->foreignId('updated_by')->constrained('users');
+            $table->timestamps();
+        });
+
+        Schema::create('sprints', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('project_id')->constrained('projects');
+            $table->string('name');
+            $table->text('description')->nullable();
+            $table->timestamp('due_date');
+            $table->string('status');
             $table->foreignId('created_by')->constrained('users');
             $table->foreignId('updated_by')->constrained('users');
             $table->timestamps();
@@ -29,6 +40,7 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::dropIfExists('sprints');
         Schema::dropIfExists('projects');
     }
 };

@@ -28,7 +28,7 @@ class UpdateTaskRequest extends FormRequest
             'image' => ['nullable', 'image'],
             "description" => ['nullable', 'string'],
             'due_date' => ['nullable', 'date'],
-            'project_id' => ['required', 'exists:projects,id'],
+            'sprint_id' => ['required', 'exists:sprints,id'],
             'assigned_user_id' => ['required', 'exists:users,id'],
             'status' => [
                 'required',

@@ -6,15 +6,16 @@ import TextInput from "@/Components/TextInput";
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
 import { Head, Link, useForm, router } from "@inertiajs/react";
 
-export default function Create({ auth, projects, users, priorities, queryParams = null }) {
+export default function Create({ auth, projects, sprints, users, priorities, queryParams = null }) {
   const { data, setData, post, errors, reset } = useForm({
-    image: "",
     name: "",
     status: "",
     description: "",
     priority_id: "",
     due_date: "",
+    sprint_id: "",
   });
+  
 
   queryParams = queryParams || {};
   const getByPriority = (name, value) => {
@@ -32,6 +33,25 @@ export default function Create({ auth, projects, users, priorities, queryParams 
       preserveScroll: true,
       onSuccess: page => {
         setData('priority_id', value);  // Maintain the priority_id in the form state
+      }
+    });
+  };
+
+  const getByProject = (name, value) => {
+    setData(name, value);  // Update the form state with the selected priority
+
+    if (value) {
+      queryParams[name] = value;
+    } else {
+      delete queryParams[name];
+    }
+
+    router.get(route("task.create"), queryParams, {
+      replace: true,
+      preserveState: true,
+      preserveScroll: true,
+      onSuccess: page => {
+        setData('project_id', value);  // Maintain the priority_id in the form state
       }
     });
   };
@@ -85,7 +105,7 @@ export default function Create({ auth, projects, users, priorities, queryParams 
                   name="project_id"
                   id="task_project_id"
                   className="mt-1 block w-full"
-                  onChange={(e) => setData("project_id", e.target.value)}
+                  onChange={(e) => getByProject("project_id", e.target.value)}
                 >
                   <option value="">Выберите проект</option>
                   {projects.data.map((project) => (
@@ -97,6 +117,26 @@ export default function Create({ auth, projects, users, priorities, queryParams 
 
                 <InputError message={errors.project_id} className="mt-2" />
               </div>
+              <div>
+                <InputLabel htmlFor="task_sprint_id" value="Спринт" />
+
+                <SelectInput
+                    name="sprint_id"
+                    id="task_sprint_id"
+                    className="mt-1 block w-full"
+                    // value={data.project_id}
+                    onChange={(e) => setData("sprint_id", e.target.value)}
+                >
+                    <option value="">Выберите спринт</option>
+                    {sprints.data.map((sprint) => (
+                        <option value={sprint.id} key={sprint.id}>
+                            {sprint.name}
+                        </option>
+                    ))}
+                </SelectInput>
+
+                <InputError message={errors.sprint_id} className="mt-2" />
+              </div>                    
               <div className="mt-4">
                 <InputLabel htmlFor="task_name" value="Название задачи" />
 

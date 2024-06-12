@@ -18,11 +18,10 @@ return new class extends Migration
             $table->timestamp('due_date')->nullable();
             $table->string('status');
             $table->foreignId('priority_id')->constrained('priorities');
-            $table->string('image_path')->nullable();
             $table->foreignId('assigned_user_id')->constrained('users');
             $table->foreignId('created_by')->constrained('users');
             $table->foreignId('updated_by')->constrained('users');
-            $table->foreignId('project_id')->constrained('projects');
+            $table->foreignId('sprint_id')->constrained('sprints');
             $table->timestamps();
         });
 
@@ -40,7 +39,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('tasks');
         Schema::dropIfExists('comments');
+        Schema::dropIfExists('tasks');
     }
 };

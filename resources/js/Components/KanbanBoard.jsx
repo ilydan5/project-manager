@@ -1,17 +1,18 @@
 import React, { useState, useEffect } from "react";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
+import { TASK_STATUS_TEXT_MAP } from "@/constants";
 
 const initialColumns = {
-  todo: {
-    name: "To Do",
+  pending: {
+    name: TASK_STATUS_TEXT_MAP['pending'],
     items: []
   },
-  inProgress: {
-    name: "In Progress",
+  in_progress: {
+    name: TASK_STATUS_TEXT_MAP['in_progress'],
     items: []
   },
-  done: {
-    name: "Done",
+  completed: {
+    name: TASK_STATUS_TEXT_MAP['completed'],
     items: []
   }
 };
@@ -20,15 +21,20 @@ const KanbanBoard = ({ tasks }) => {
   const [columns, setColumns] = useState(initialColumns);
 
   useEffect(() => {
-    const newColumns = { ...initialColumns };
+    // Reset columns to initial state
+    const resetColumns = {
+      pending: { ...initialColumns.pending, items: [] },
+      in_progress: { ...initialColumns.in_progress, items: [] },
+      completed: { ...initialColumns.completed, items: [] }
+    };
     tasks.data.map(task => {
-      if (newColumns[task.status]) {
-        newColumns[task.status].items.push(task);
+      if (resetColumns[task.status]) {
+        resetColumns[task.status].items.push(task);
       } else {
-        newColumns.todo.items.push(task);
+        resetColumns.todo.items.push(task);
       }
     });
-    setColumns(newColumns);
+    setColumns(resetColumns);
   }, [tasks]);
 
   const onDragEnd = (result) => {

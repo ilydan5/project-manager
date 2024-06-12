@@ -6,6 +6,8 @@ import { TASK_STATUS_CLASS_MAP, TASK_STATUS_TEXT_MAP } from "@/constants.jsx";
 import { Link, router } from "@inertiajs/react";
 
 export default function TasksTable({
+  auth,
+  user,
   tasks,
   success,
   queryParams = null,
@@ -71,6 +73,7 @@ export default function TasksTable({
               {!hideProjectColumn && (
                 <th className="px-3 py-3">Название проекта</th>
               )}
+              <th className="px-3 py-3">Название спринта</th>
               <TableHeading
                 name="name"
                 sort_field={queryParams.sort_field}
@@ -114,11 +117,12 @@ export default function TasksTable({
             <tr className="text-nowrap">
               <th className="px-3 py-3"></th>
               {!hideProjectColumn && <th className="px-3 py-3"></th>}
+              <th className="px-3 py-3"></th>
               <th className="px-3 py-3">
                 <TextInput
                   className="w-full"
                   defaultValue={queryParams.name}
-                  placeholder="Название задачи"
+                  placeholder="Название"
                   onBlur={(e) => searchFieldChanged("name", e.target.value)}
                   onKeyPress={(e) => onKeyPress("name", e)}
                 />
@@ -129,7 +133,7 @@ export default function TasksTable({
                   defaultValue={queryParams.status}
                   onChange={(e) => searchFieldChanged("status", e.target.value)}
                 >
-                  <option value="">Выберите статус</option>
+                  <option value="">Выберите</option>
                   <option value="pending">На рассмотрении</option>
                   <option value="in_progress">В прогрессе</option>
                   <option value="completed">Завершена</option>
@@ -149,8 +153,9 @@ export default function TasksTable({
               >
                 <td className="px-3 py-2">{task.id}</td>
                 {!hideProjectColumn && (
-                  <td className="px-3 py-2">{task.project.name}</td>
+                  <td className="px-3 py-2">{task.sprint.project.name}</td>
                 )}
+                <td className="px-3 py-2 text-nowrap">{task.sprint.name}</td>
                 <th className="px-3 py-2 text-gray-100 hover:underline">
                   <Link href={route("task.show", task.id)}>{task.name}</Link>
                 </th>
@@ -168,18 +173,20 @@ export default function TasksTable({
                 <td className="px-3 py-2 text-nowrap">{task.due_date}</td>
                 <td className="px-3 py-2">{task.createdBy.name}</td>
                 <td className="px-3 py-2 text-nowrap">
+                {auth.user.role === ("admin" || "project_manager") && (
                   <Link
                     href={route("task.edit", task.id)}
                     className="font-medium text-blue-600 dark:text-blue-500 hover:underline mx-1"
                   >
                     Изменить
-                  </Link>
+                  </Link>)}
+                  {auth.user.role === ("admin" || "project_manager") && (
                   <button
                     onClick={(e) => deleteTask(task)}
                     className="font-medium text-red-600 dark:text-red-500 hover:underline mx-1"
                   >
                     Удалить
-                  </button>
+                  </button>)}
                 </td>
               </tr>
             ))}

@@ -18,7 +18,7 @@ class Task extends Model
         'assigned_user_id',
         'created_by',
         'updated_by',
-        'project_id',
+        'sprint_id',
     ];
 
     public function comments()
@@ -26,9 +26,14 @@ class Task extends Model
         return $this->hasMany(Comment::class);
     }
 
-    public function project()
+    // public function project()
+    // {
+    //     return $this->belongsTo(Project::class);
+    // }
+
+    public function sprint()
     {
-        return $this->belongsTo(Project::class);
+        return $this->belongsTo(Sprint::class);
     }
 
     public function priority()

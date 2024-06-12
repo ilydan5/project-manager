@@ -56,6 +56,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'Denis',
             'email' => 'dan@gmail.com',
             'password' => bcrypt('ched5151!'),
+            'role' => 'admin',
             'position_id' => 1,
             'email_verified_at' => time()
         ]);

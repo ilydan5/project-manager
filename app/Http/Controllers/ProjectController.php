@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Http\Resources\ProjectResource;
 use App\Http\Resources\TaskResource;
+use App\Http\Resources\SprintResource;
 use App\Models\Project;
 use App\Models\Task;
+use App\Models\Sprint;
 use App\Http\Requests\StoreProjectRequest;
 use App\Http\Requests\UpdateProjectRequest;
 use Illuminate\Support\Facades\Auth;
@@ -64,7 +66,14 @@ class ProjectController extends Controller
      */
     public function show(Project $project)
     {
-        $tasks = Task::query()->where('project_id', $project->id)->get();
+        $sprints = Sprint::query()->where('project_id', $project->id)->get();
+        $sprintId = request()->query('sprint_id');
+        
+        if (request("sprint_id")) {
+            $tasks = Task::query()->where('sprint_id', $sprintId)->get();
+        } else {
+            $tasks = [];
+        }
 
         // $sortField = request("sort_field", 'created_at');
         // $sortDirection = request("sort_direction", "desc");
@@ -81,6 +90,7 @@ class ProjectController extends Controller
         //     ->onEachSide(1);
         return inertia('Project/Show', [
             'project' => new ProjectResource($project),
+            "sprints" => SprintResource::collection($sprints),
             "tasks" => TaskResource::collection($tasks),
             'queryParams' => request()->query() ?: null,
         ]);

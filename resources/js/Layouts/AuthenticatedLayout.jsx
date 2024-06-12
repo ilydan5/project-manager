@@ -31,6 +31,12 @@ export default function AuthenticatedLayout({ user, header, children }) {
                                     Проекты
                                 </NavLink>
                                 <NavLink
+                                    href={route("sprint.index")}
+                                    active={route().current("sprint.index")}
+                                >
+                                    Спринты
+                                </NavLink>
+                                <NavLink
                                     href={route("task.index")}
                                     active={route().current("task.index")}
                                 >

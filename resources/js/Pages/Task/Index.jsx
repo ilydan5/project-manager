@@ -12,13 +12,13 @@ export default function Index({ auth, success, tasks, queryParams = null }) {
         <div className="flex items-center justify-between">
           <h2 className="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
             Задачи
-          </h2>
+          </h2>{auth.user.role === ("admin" || "project_manager") && (
           <Link
             href={route("task.create")}
             className="bg-emerald-500 py-1 px-3 text-white rounded shadow transition-all hover:bg-emerald-600"
           >
             Добавить
-          </Link>
+          </Link>)}
         </div>
       }
     >
@@ -29,6 +29,8 @@ export default function Index({ auth, success, tasks, queryParams = null }) {
           <div className="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
             <div className="p-6 text-gray-900 dark:text-gray-100">
               <TasksTable
+                auth={auth}
+                user={auth.user}
                 tasks={tasks}
                 queryParams={queryParams}
                 success={success}
