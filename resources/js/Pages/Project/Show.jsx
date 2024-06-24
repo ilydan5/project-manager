@@ -40,7 +40,7 @@ export default function Show({ auth, project, tasks, sprints, queryParams }) {
       user={auth.user}
       header={
         <h2 className="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-          {`Project "${project.name}"`}
+          {`Проект "${project.name}"`}
         </h2>
       }
     >

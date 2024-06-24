@@ -180,8 +180,10 @@ export default function Create({ auth, task, projects, sprints, users, prioritie
                   onChange={(e) => setData("status", e.target.value)}
                 >
                   <option value="">Выберите статус</option>
+                  <option value="to_do">Выдана</option>
+                  <option value="in_progress">В работе</option>
                   <option value="pending">На рассмотрении</option>
-                  <option value="in_progress">В прогрессе</option>
+                  <option value="rejected">Отклонена</option>
                   <option value="completed">Завершена</option>
                 </SelectInput>
 

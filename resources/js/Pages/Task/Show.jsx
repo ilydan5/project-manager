@@ -6,6 +6,7 @@ import {
   TASK_STATUS_CLASS_MAP,
   TASK_STATUS_TEXT_MAP,
 } from "@/constants.jsx";
+
 export default function Show({ auth, task, comments }) {
   const { data, setData, post, errors } = useForm({
     content: "",
@@ -24,12 +25,52 @@ export default function Show({ auth, task, comments }) {
     }
   };
 
+  const changeStatusToInProgress = () => {
+    router.put(route("task.updateStatus", task.id), {
+      status: "in_progress",
+    }, {
+      onSuccess: () => {
+        alert("Статус задачи изменен на 'В прогрессе'");
+      },
+      onError: (errors) => {
+        alert("Ошибка при изменении статуса задачи");
+      },
+    });
+  };
+
+  const changeStatusToRejected = () => {
+    router.put(route("task.updateStatus", task.id), {
+      status: "rejected",
+    }, {
+      onSuccess: () => {
+        alert("Статус задачи изменен на 'Отклонена'");
+      },
+      onError: (errors) => {
+        alert("Ошибка при изменении статуса задачи");
+      },
+    });
+  };
+
+  const changeStatusToCompleted = () => {
+    router.put(route("task.updateStatus", task.id), {
+      status: "completed",
+    }, {
+      onSuccess: () => {
+        alert("Статус задачи изменен на 'Завершена'");
+      },
+      onError: (errors) => {
+        alert("Ошибка при изменении статуса задачи");
+      },
+    });
+  };
+
   const onSubmit = (e) => {
     e.preventDefault();
     post(route("comment.store", task.id), {
       onSuccess: () => setData("content", ""), // Очистка поля после успешного добавления
     });
   };
+
   return (
     <AuthenticatedLayout
       user={auth.user}
@@ -39,12 +80,39 @@ export default function Show({ auth, task, comments }) {
             {`Задача "${task.name}"`}
           </h2>
           {auth.user.role === ("admin" || "project_manager") && (
-          <Link
-            href={route("task.edit", task.id)}
-            className="bg-emerald-500 py-1 px-3 text-white rounded shadow transition-all hover:bg-emerald-600"
+            <Link
+              href={route("task.edit", task.id)}
+              className="bg-emerald-500 py-1 px-3 text-white rounded shadow transition-all hover:bg-emerald-600"
+            >
+              Изменить
+            </Link>
+          )}
+          <div className="space-x-4">
+            {task.status === "to_do" && (
+            <button
+                    onClick={changeStatusToInProgress}
+                    className="bg-emerald-500 py-1 px-3 text-white rounded shadow transition-all hover:bg-emerald-600"
+            >
+                    Принять
+            </button>
+            )}
+            {task.status === "to_do" && (
+            <button
+                    onClick={changeStatusToRejected}
+                    className="bg-red-500 py-1 px-3 text-white rounded shadow transition-all hover:bg-emerald-600"
+            >
+                    Отклонить
+            </button>
+            )}
+          </div>
+          {task.status === "in_progress" && (
+          <button
+                  onClick={changeStatusToCompleted}
+                  className="bg-emerald-500 py-1 px-3 text-white rounded shadow transition-all hover:bg-emerald-600"
           >
-            Изменить
-          </Link>)}
+                  Выполнить
+          </button>
+          )}
         </div>
       }
     >
@@ -80,9 +148,7 @@ export default function Show({ auth, task, comments }) {
 
                   <div className="mt-4">
                     <label className="font-bold text-lg">Приоритет задачи</label>
-                    <p className="mt-1">
-                      {task.priority.name}
-                    </p>
+                    <p className="mt-1">{task.priority.name}</p>
                   </div>
                   <div className="mt-4">
                     <label className="font-bold text-lg">Создатель</label>
@@ -128,15 +194,25 @@ export default function Show({ auth, task, comments }) {
                 <label className="font-bold text-lg">Описание задачи</label>
                 <p className="mt-1">{task.description}</p>
               </div>
+
+              <div className="mt-4">
+                
+              </div>
+
               {/* Комментарии */}
               <div className="mt-8">
                 <h3 className="font-bold text-lg">Комментарии</h3>
                 {comments.length > 0 ? (
                   comments.map((comment) => (
-                    <div key={comment.id} className="mt-4 p-4 border rounded-lg bg-gray-100">
+                    <div
+                      key={comment.id}
+                      className="mt-4 p-4 border rounded-lg bg-gray-100"
+                    >
                       <div className="flex justify-between items-center">
                         <div>
-                          <p className="font-semibold text-blue-800">{comment.user.name}</p>
+                          <p className="font-semibold text-blue-800">
+                            {comment.user.name}
+                          </p>
                           <p className="mt-2 text-gray-900">{comment.content}</p>
                           <p className="text-sm text-gray-500">
                             {new Date(comment.created_at).toLocaleString()}

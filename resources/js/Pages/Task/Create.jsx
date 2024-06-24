@@ -9,7 +9,7 @@ import { Head, Link, useForm, router } from "@inertiajs/react";
 export default function Create({ auth, projects, sprints, users, priorities, queryParams = null }) {
   const { data, setData, post, errors, reset } = useForm({
     name: "",
-    status: "",
+    status: "to_do",
     description: "",
     priority_id: "",
     due_date: "",
@@ -98,7 +98,7 @@ export default function Create({ auth, projects, sprints, users, priorities, que
               onSubmit={onSubmit}
               className="p-4 sm:p-8 bg-white dark:bg-gray-800 shadow sm:rounded-lg"
             >
-              <div>
+              <div className="mt-4">
                 <InputLabel htmlFor="task_project_id" value="Проект" />
 
                 <SelectInput
@@ -117,7 +117,7 @@ export default function Create({ auth, projects, sprints, users, priorities, que
 
                 <InputError message={errors.project_id} className="mt-2" />
               </div>
-              <div>
+              <div className="mt-4">
                 <InputLabel htmlFor="task_sprint_id" value="Спринт" />
 
                 <SelectInput
@@ -189,11 +189,14 @@ export default function Create({ auth, projects, sprints, users, priorities, que
                   name="status"
                   id="task_status"
                   className="mt-1 block w-full"
+                  value={data.status}
                   onChange={(e) => setData("status", e.target.value)}
                 >
                   <option value="">Выберите статус</option>
+                  <option value="to_do">Выдана</option>
+                  <option value="in_progress">В работе</option>
                   <option value="pending">На рассмотрении</option>
-                  <option value="in_progress">В прогрессе</option>
+                  <option value="rejected">Отклонена</option>
                   <option value="completed">Завершена</option>
                 </SelectInput>
 

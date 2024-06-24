@@ -146,8 +146,9 @@ export default function Index({ auth, projects, queryParams = null, success }) {
                                                 onChange={e => searchFieldChanged('status', e.target.value)}
                                                 >
                                                     <option value="">Выберите статус</option>
-                                                    <option value="pending">На рассмотрении</option>
+                                                    <option value="to_do">Создан</option>
                                                     <option value="in_progress">В прогрессе</option>
+                                                    <option value="pending">На рассмотрении</option>
                                                     <option value="completed">Завершен</option>
                                                 </SelectInput>
                                             </th>

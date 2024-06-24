@@ -10,7 +10,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::redirect('/', '/dashboard');
+Route::redirect('/', '/project');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', fn()=> Inertia::render('Dashboard'))->name('dashboard');
@@ -19,8 +19,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('sprint', SprintController::class);
     Route::get('/task/my-tasks', [TaskController::class, 'myTasks'])
     ->name('task.myTasks');
-    Route::post('/task/{task}/update-status', [TaskController::class, 'updateStatus'])->name('tasks.update-status');
     Route::resource('task', TaskController::class);
+    Route::put('/task/{task}/status', [TaskController::class, 'updateStatus'])->name('task.updateStatus');
     Route::post('/task/{task}/comment', [CommentController::class, 'store'])->name('comment.store');
     Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->name('comment.destroy');
     Route::resource('user', UserController::class);

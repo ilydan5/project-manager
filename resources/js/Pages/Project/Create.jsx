@@ -9,7 +9,7 @@ import SelectInput from "@/Components/SelectInput";
 export default function Create({auth}) {
     const {data, setData, post, errors, reset} = useForm({
         name: "",
-        status: "",
+        status: "to_do",
         description: "",
         due_date: "",
     })
@@ -36,7 +36,7 @@ export default function Create({auth}) {
             <div className="py-12">
                 <div className="max-w-7xl mx-auto sm:px-6 lg:px-8">
                     <div className="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-                        <div className="p-6 text-gray-900 dark:text-gray-100">
+                        {/* <div className="p-6 text-gray-900 dark:text-gray-100"> */}
                             <form onSubmit={onSubmit} className="p-4 sm:p-8 bg-white dark:bg-gray-800 shadow sm:rounded-lg"> 
                                 <div className="mt-4">
                                     <InputLabel htmlFor="project_name" value="Название проекта" />
@@ -93,11 +93,13 @@ export default function Create({auth}) {
                                         name="status"
                                         id="project_status"
                                         className="mt-1 block w-full"
+                                        value={data.status}
                                         onChange={(e) => setData("status", e.target.value)}
                                     >
                                         <option value="">Выберите статус</option>
+                                        <option value="to_do">Создан</option>
+                                        <option value="in_progress">В работе</option>
                                         <option value="pending">На рассмотрении</option>
-                                        <option value="in_progress">В прогрессе</option>
                                         <option value="completed">Завершен</option>
                                     </SelectInput>
 
@@ -115,7 +117,7 @@ export default function Create({auth}) {
                                     </button>
                                 </div>   
                             </form>                        
-                        </div>
+                        {/* </div> */}
                     </div>
                 </div>
             </div>

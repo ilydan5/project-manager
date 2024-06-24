@@ -75,19 +75,6 @@ class ProjectController extends Controller
             $tasks = [];
         }
 
-        // $sortField = request("sort_field", 'created_at');
-        // $sortDirection = request("sort_direction", "desc");
-
-        // if (request("name")) {
-        //     $query->where("name", "like", "%" . request("name") . "%");
-        // }
-        // if (request("status")) {
-        //     $query->where("status", request("status"));
-        // }
-
-        // $tasks = $query->orderBy($sortField, $sortDirection)
-        //     ->paginate(10)
-        //     ->onEachSide(1);
         return inertia('Project/Show', [
             'project' => new ProjectResource($project),
             "sprints" => SprintResource::collection($sprints),
@@ -125,10 +112,15 @@ class ProjectController extends Controller
     public function destroy(Project $project)
     {
         $name = $project->name;
-        $project->delete();
-        if ($project->image_path) {
-            Storage::disk('public')->deleteDirectory(dirname($project->image_path));
+        foreach ($project->sprints as $sprint) {
+            $sprint->tasks()->delete();
         }
+
+        // Удаляем спринты, связанные с проектом
+        $project->sprints()->delete();
+
+        // Удаляем сам проект
+        $project->delete();
         return to_route('project.index')
             ->with('success', "Проект \"$name\" был удалён");
     }

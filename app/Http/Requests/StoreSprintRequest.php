@@ -27,7 +27,7 @@ class StoreSprintRequest extends FormRequest
             "description" => ['nullable', 'string'],
             'due_date' => ['nullable', 'date'],
             'project_id' => ['required', 'exists:projects,id'],
-            'status' => ['required', Rule::in(['pending', 'in_progress', 'completed'])]
+            'status' => ['required', Rule::in(['to_do', 'pending', 'in_progress', 'completed'])]
         ];
     }
 }

@@ -32,8 +32,10 @@ export default function Register({ positions }) {
         <GuestLayout>
             <Head title="Register" />
 
+            <h2 className="font-bold text-m mb-4 text-gray-700 dark:text-gray-300">Регистрация</h2>
+
             <form onSubmit={submit}>
-                <div>
+                <div className="mt-4">
                     <InputLabel htmlFor="name" value="Имя" />
 
                     <TextInput
@@ -85,7 +87,7 @@ export default function Register({ positions }) {
                     <InputError message={errors.user_role} className="mt-2" />
                 </div>
 
-                <div>
+                <div className="mt-4">
                     <InputLabel htmlFor="user_position_id" value="Должность" />
 
                     <SelectInput

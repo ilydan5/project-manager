@@ -31,7 +31,7 @@ class StoreTaskRequest extends FormRequest
             'assigned_user_id' => ['required', 'exists:users,id'],
             'status' => [
                 'required',
-                Rule::in(['pending', 'in_progress', 'completed'])
+                Rule::in(['to_do', 'pending', 'in_progress', 'rejected', 'completed'])
             ],
             'priority_id' => ['required', 'exists:priorities,id']
         ];

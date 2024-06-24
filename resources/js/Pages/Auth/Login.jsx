@@ -28,9 +28,11 @@ export default function Login({ status, canResetPassword }) {
 
     return (
         <GuestLayout>
-            <Head title="Log in" />
+            <Head title="Авторизация" />
 
             {status && <div className="mb-4 font-medium text-sm text-green-600">{status}</div>}
+
+            <h2 className="font-bold text-m mb-4 text-gray-700 dark:text-gray-300">Авторизация</h2>
 
             <form onSubmit={submit}>
                 <div>

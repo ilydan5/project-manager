@@ -203,10 +203,11 @@ class TaskController extends Controller
 
     public function updateStatus(Task $task)
     {
-        $newStatus = request()->input('new_status');
-        $task->status = $newStatus;
+
+        // Обновление статуса задачи
+        $task->status = request('status');
         $task->save();
 
-        return response()->json(['message' => 'Task status updated successfully']);
+        return redirect()->route('task.show', $task->id)->with('success', 'Статус задачи изменен');
     }
 }

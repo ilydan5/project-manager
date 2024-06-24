@@ -3,12 +3,20 @@ import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import { TASK_STATUS_TEXT_MAP } from "@/constants";
 
 const initialColumns = {
-  pending: {
-    name: TASK_STATUS_TEXT_MAP['pending'],
+  to_do: {
+    name: TASK_STATUS_TEXT_MAP['to_do'],
     items: []
   },
   in_progress: {
     name: TASK_STATUS_TEXT_MAP['in_progress'],
+    items: []
+  },
+  pending: {
+    name: TASK_STATUS_TEXT_MAP['pending'],
+    items: []
+  },
+  rejected: {
+    name: TASK_STATUS_TEXT_MAP['rejected'],
     items: []
   },
   completed: {
@@ -23,8 +31,10 @@ const KanbanBoard = ({ tasks }) => {
   useEffect(() => {
     // Reset columns to initial state
     const resetColumns = {
+      to_do: { ...initialColumns.to_do, items: [] },
       pending: { ...initialColumns.pending, items: [] },
       in_progress: { ...initialColumns.in_progress, items: [] },
+      rejected: { ...initialColumns.rejected, items: [] },
       completed: { ...initialColumns.completed, items: [] }
     };
     tasks.data.map(task => {
@@ -89,7 +99,7 @@ const KanbanBoard = ({ tasks }) => {
                   style={{
                     background: snapshot.isDraggingOver ? 'lightblue' : 'lightgrey',
                     padding: 4,
-                    width: 250,
+                    width: 200,
                     minHeight: 500
                   }}
                 >
