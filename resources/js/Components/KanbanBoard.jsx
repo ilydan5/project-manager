@@ -29,7 +29,6 @@ const KanbanBoard = ({ tasks }) => {
   const [columns, setColumns] = useState(initialColumns);
 
   useEffect(() => {
-    // Reset columns to initial state
     const resetColumns = {
       to_do: { ...initialColumns.to_do, items: [] },
       in_progress: { ...initialColumns.in_progress, items: [] },

@@ -76,16 +76,16 @@ export default function Show({ auth, task, comments }) {
           <h2 className="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
             {`Задача "${task.name}"`}
           </h2>
-          {auth.user.role === ("admin" || "project_manager") && (
+          <div className="space-x-4">
+          {(auth.user.role === "admin" || auth.user.role === "project_manager") &&  (
             <Link
               href={route("task.edit", task.id)}
-              className="bg-emerald-500 py-1 px-3 text-white rounded shadow transition-all hover:bg-emerald-600"
+              className="bg-blue-500 py-1 px-3 text-white rounded shadow transition-all hover:bg-blue-600"
             >
               Изменить
             </Link>
           )}
-          <div className="space-x-4">
-            {task.status === "to_do" && (
+            {task.status === "to_do" && (auth.user.id === task.assigned_user_id) && (
             <button
                     onClick={changeStatusToInProgress}
                     className="bg-emerald-500 py-1 px-3 text-white rounded shadow transition-all hover:bg-emerald-600"
@@ -93,23 +93,23 @@ export default function Show({ auth, task, comments }) {
                     Принять
             </button>
             )}
-            {task.status === "to_do" && (
+            {task.status === "to_do" && (auth.user.id === task.assigned_user_id) && (
             <button
                     onClick={changeStatusToRejected}
-                    className="bg-red-500 py-1 px-3 text-white rounded shadow transition-all hover:bg-emerald-600"
+                    className="bg-red-500 py-1 px-3 text-white rounded shadow transition-all hover:bg-red-600"
             >
                     Отклонить
             </button>
             )}
+            {task.status === "in_progress" && (auth.user.id === task.assigned_user_id) && (
+            <button
+                    onClick={changeStatusToCompleted}
+                    className="bg-emerald-500 py-1 px-3 text-white rounded shadow transition-all hover:bg-emerald-600"
+            >
+                    Выполнить
+            </button>
+            )}
           </div>
-          {task.status === "in_progress" && (
-          <button
-                  onClick={changeStatusToCompleted}
-                  className="bg-emerald-500 py-1 px-3 text-white rounded shadow transition-all hover:bg-emerald-600"
-          >
-                  Выполнить
-          </button>
-          )}
         </div>
       }
     >

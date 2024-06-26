@@ -4,11 +4,11 @@ import UpdatePasswordForm from './Partials/UpdatePasswordForm';
 import UpdateProfileInformationForm from './Partials/UpdateProfileInformationForm';
 import { Head } from '@inertiajs/react';
 
-export default function Edit({ auth, mustVerifyEmail, status }) {
+export default function Edit({ auth, mustVerifyEmail, status, myTotalTasks, myCompletedTasks, complexity }) {
     return (
         <AuthenticatedLayout
             user={auth.user}
-            header={<h2 className="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">Profile</h2>}
+            header={<h2 className="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">Профиль</h2>}
         >
             <Head title="Профиль" />
 
@@ -20,6 +20,13 @@ export default function Edit({ auth, mustVerifyEmail, status }) {
                             status={status}
                             className="max-w-xl"
                         />
+                    </div>
+
+                    <div className="p-4 sm:p-8 bg-white dark:bg-gray-800 shadow sm:rounded-lg">
+                    <h2 className="text-lg font-medium text-gray-900 dark:text-gray-100">Статистика по задачам</h2>
+                    <p className="mt-4 font-medium text-sm text-gray-700 dark:text-gray-300">Мои задачи: {myTotalTasks}</p>
+                    <p className="mt-2 font-medium text-sm text-gray-700 dark:text-gray-300">Мои завершенные задачи: {myCompletedTasks}</p>
+                    <p className="mt-2 font-medium text-sm text-gray-700 dark:text-gray-300">Коэффицент загруженности: {complexity}</p>
                     </div>
 
                     <div className="p-4 sm:p-8 bg-white dark:bg-gray-800 shadow sm:rounded-lg">

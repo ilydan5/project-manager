@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Inertia\Inertia;
 use Inertia\Response;
+use App\Models\Task;
 
 class ProfileController extends Controller
 {
@@ -18,9 +19,42 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): Response
     {
+        $user = auth()->user();
+        $myTotalTasks = Task::query()
+            ->where('assigned_user_id', $user->id)
+            ->count();
+        $myCompletedTasks = Task::query()
+            ->where('status', 'completed')
+            ->where('assigned_user_id', $user->id)
+            ->count();
+        $myToDoTasks = Task::query()
+            ->where('status', 'to_do')
+            ->where('assigned_user_id', $user->id)
+            ->count();
+        $myInProgressTasks = Task::query()
+            ->where('status', 'in_progress')
+            ->where('assigned_user_id', $user->id)
+            ->count();
+        $myPendingTasks = Task::query()
+            ->where('status', 'pending')
+            ->where('assigned_user_id', $user->id)
+            ->count();
+        $totalToDoTasks = Task::query()
+            ->where('status', 'to_do')
+            ->count();
+        $totalInProgressTasks = Task::query()
+            ->where('status', 'in_progress')
+            ->count();
+        $totalPendingTasks = Task::query()
+            ->where('status', 'pending')
+            ->count();
+        $complexity = ($myToDoTasks + $myInProgressTasks + $myPendingTasks) / ($totalToDoTasks + $totalInProgressTasks + $totalPendingTasks);
         return Inertia::render('Profile/Edit', [
             'mustVerifyEmail' => $request->user() instanceof MustVerifyEmail,
             'status' => session('status'),
+            'myTotalTasks' => $myTotalTasks,
+            'myCompletedTasks' => $myCompletedTasks,
+            'complexity' => $complexity,
         ]);
     }
 
