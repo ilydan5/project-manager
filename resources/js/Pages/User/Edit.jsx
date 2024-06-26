@@ -10,9 +10,10 @@ export default function Create({ auth, user, positions }) {
   const { data, setData, post, errors, reset } = useForm({
     name: user.name || "",
     email: user.email || "",
+    role: user.role || "",
     position_id: user.position_id || "",
-    password: "",
-    password_confirmation: "",
+    // password: "",
+    // password_confirmation: "",
     _method: "PUT",
   });
 
@@ -72,7 +73,26 @@ export default function Create({ auth, user, positions }) {
                 <InputError message={errors.email} className="mt-2" />
               </div>
 
-              <div>
+              <div className="mt-4">
+                <InputLabel htmlFor="user_role" value="Роль" />
+
+                <SelectInput
+                name="role"
+                id="user_role"
+                value={data.role}
+                className="mt-1 block w-full"
+                onChange={(e) => setData("role", e.target.value)}
+                >
+                <option value="">Выберите роль</option>
+                <option value="admin">Администратор</option>
+                <option value="project_manager">Project-менеджер</option>
+                <option value="developer">Разработчик</option>
+                </SelectInput>
+
+                <InputError message={errors.user_role} className="mt-2" />
+              </div>
+
+              <div className="mt-4">
                 <InputLabel htmlFor="user_position_id" value="Должность" />
 
                 <SelectInput
@@ -93,7 +113,7 @@ export default function Create({ auth, user, positions }) {
                 <InputError message={errors.position_id} className="mt-2" />
               </div>
 
-              <div className="mt-4">
+              {/* <div className="mt-4">
                 <InputLabel htmlFor="user_password" value="Пароль" />
 
                 <TextInput
@@ -129,7 +149,7 @@ export default function Create({ auth, user, positions }) {
                   message={errors.password_confirmation}
                   className="mt-2"
                 />
-              </div>
+              </div> */}
               <div className="mt-4 text-right">
                 <Link
                   href={route("user.index")}

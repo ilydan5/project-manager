@@ -32,8 +32,8 @@ const KanbanBoard = ({ tasks }) => {
     // Reset columns to initial state
     const resetColumns = {
       to_do: { ...initialColumns.to_do, items: [] },
-      pending: { ...initialColumns.pending, items: [] },
       in_progress: { ...initialColumns.in_progress, items: [] },
+      pending: { ...initialColumns.pending, items: [] },
       rejected: { ...initialColumns.rejected, items: [] },
       completed: { ...initialColumns.completed, items: [] }
     };

@@ -30,7 +30,6 @@ export default function Show({ auth, task, comments }) {
       status: "in_progress",
     }, {
       onSuccess: () => {
-        alert("Статус задачи изменен на 'В прогрессе'");
       },
       onError: (errors) => {
         alert("Ошибка при изменении статуса задачи");
@@ -43,7 +42,6 @@ export default function Show({ auth, task, comments }) {
       status: "rejected",
     }, {
       onSuccess: () => {
-        alert("Статус задачи изменен на 'Отклонена'");
       },
       onError: (errors) => {
         alert("Ошибка при изменении статуса задачи");
@@ -56,7 +54,6 @@ export default function Show({ auth, task, comments }) {
       status: "completed",
     }, {
       onSuccess: () => {
-        alert("Статус задачи изменен на 'Завершена'");
       },
       onError: (errors) => {
         alert("Ошибка при изменении статуса задачи");

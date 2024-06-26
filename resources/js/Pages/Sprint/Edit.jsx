@@ -113,6 +113,7 @@ export default function Edit({auth, sprint, projects}) {
                                     <SelectInput
                                         name="status"
                                         id="sprint_status"
+                                        value={data.status}
                                         className="mt-1 block w-full"
                                         onChange={(e) => setData("status", e.target.value)}
                                     >

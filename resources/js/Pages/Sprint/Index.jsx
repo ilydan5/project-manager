@@ -55,7 +55,7 @@ export default function Index({ auth, sprints, queryParams = null, success }) {
                     <h2 className="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
                         Спринты
                     </h2>
-                    {auth.user.role === ("admin" || "project_manager") && (
+                    {(auth.user.role === "admin" || auth.user.role === "project_manager") && (
                     <Link
                         href={route("sprint.create")}
                         className="bg-emerald-500 py-1 px-3 text-white rounded shadow transition-all hover:bg-emerald-600"
@@ -145,8 +145,8 @@ export default function Index({ auth, sprints, queryParams = null, success }) {
                                                 onChange={e => searchFieldChanged('status', e.target.value)}
                                                 >
                                                     <option value="">Выберите статус</option>
+                                                    <option value="in_progress">В работе</option>
                                                     <option value="pending">На рассмотрении</option>
-                                                    <option value="in_progress">В прогрессе</option>
                                                     <option value="completed">Завершен</option>
                                                 </SelectInput>
                                             </th>
@@ -178,14 +178,14 @@ export default function Index({ auth, sprints, queryParams = null, success }) {
                                                 <td className="px-3 py-3 text-nowrap">{sprint.due_date}</td>
                                                 <td className="px-3 py-3">{sprint.createdBy.name}</td>
                                                 <td className="px-3 py-2">
-                                                {auth.user.role === ("admin" || "project_manager") && (
+                                                {(auth.user.role === "admin" || auth.user.role === "project_manager") && (
                                                     <Link
                                                         href={route("sprint.edit", sprint.id)}
                                                         className="font-medium text-blue-600 dark:text-blue-500 hover:underline mx-1"
                                                     >
                                                         Изменить
                                                     </Link>)}
-                                                    {auth.user.role === ("admin" || "project_manager") && (
+                                                    {(auth.user.role === "admin" || auth.user.role === "project_manager") && (
                                                     <button
                                                         onClick={e => deleteSprint(sprint)}
                                                         className="font-medium text-red-600 dark:text-red-500 hover:underline mx-1"

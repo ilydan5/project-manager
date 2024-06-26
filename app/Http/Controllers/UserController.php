@@ -110,6 +110,7 @@ class UserController extends Controller
     public function destroy(User $user)
     {
         $name = $user->name;
+        $user->tasks()->delete();
         $user->delete();
         return to_route('user.index')
             ->with('success', "Пользователь \"$name\" был удалён");

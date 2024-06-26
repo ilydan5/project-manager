@@ -30,7 +30,7 @@ export default function Register({ positions }) {
 
     return (
         <GuestLayout>
-            <Head title="Register" />
+            <Head title="Регистрация" />
 
             <h2 className="font-bold text-m mb-4 text-gray-700 dark:text-gray-300">Регистрация</h2>
 
@@ -79,8 +79,8 @@ export default function Register({ positions }) {
                     onChange={(e) => setData("role", e.target.value)}
                     >
                     <option value="">Выберите роль</option>
-                    <option value="admin">Администратор</option>
-                    <option value="project_manager">Project-менеджер</option>
+                    {/* <option value="admin">Администратор</option>
+                    <option value="project_manager">Project-менеджер</option> */}
                     <option value="developer">Разработчик</option>
                     </SelectInput>
 

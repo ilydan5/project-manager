@@ -9,6 +9,7 @@ export default function Create({ auth, positions }) {
   const { data, setData, post, errors, reset } = useForm({
     name: "",
     email: "",
+    role: "",
     position_id: "",
     password: "",
     password_confirmation: "",
@@ -68,6 +69,24 @@ export default function Create({ auth, positions }) {
                 />
 
                 <InputError message={errors.email} className="mt-2" />
+              </div>
+
+              <div className="mt-4">
+                <InputLabel htmlFor="user_role" value="Роль" />
+
+                <SelectInput
+                name="role"
+                id="user_role"
+                className="mt-1 block w-full"
+                onChange={(e) => setData("role", e.target.value)}
+                >
+                <option value="">Выберите роль</option>
+                <option value="admin">Администратор</option>
+                <option value="project_manager">Project-менеджер</option>
+                <option value="developer">Разработчик</option>
+                </SelectInput>
+
+                <InputError message={errors.user_role} className="mt-2" />
               </div>
 
               <div>

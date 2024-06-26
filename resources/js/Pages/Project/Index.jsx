@@ -55,7 +55,7 @@ export default function Index({ auth, projects, queryParams = null, success }) {
                     <h2 className="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
                         Проекты
                     </h2>
-                    {auth.user.role === ("admin" || "project_manager") && (
+                    {(auth.user.role === "admin" || auth.user.role === "project_manager") && (
                     <Link
                         href={route("project.create")}
                         className="bg-emerald-500 py-1 px-3 text-white rounded shadow transition-all hover:bg-emerald-600"
@@ -147,7 +147,7 @@ export default function Index({ auth, projects, queryParams = null, success }) {
                                                 >
                                                     <option value="">Выберите статус</option>
                                                     <option value="to_do">Создан</option>
-                                                    <option value="in_progress">В прогрессе</option>
+                                                    <option value="in_progress">В работе</option>
                                                     <option value="pending">На рассмотрении</option>
                                                     <option value="completed">Завершен</option>
                                                 </SelectInput>
@@ -181,14 +181,14 @@ export default function Index({ auth, projects, queryParams = null, success }) {
                                                 <td className="px-3 py-3 text-nowrap">{project.due_date}</td>
                                                 <td className="px-3 py-3">{project.createdBy.name}</td>
                                                 <td className="px-3 py-2">
-                                                {auth.user.role === ("admin" || "project_manager") && (
+                                                {(auth.user.role === "admin" || auth.user.role === "project_manager") && (
                                                     <Link
                                                         href={route("project.edit", project.id)}
                                                         className="font-medium text-blue-600 dark:text-blue-500 hover:underline mx-1"
                                                     >
                                                         Изменить
                                                     </Link>)}
-                                                    {auth.user.role === ("admin" || "project_manager") && (
+                                                    {(auth.user.role === "admin" || auth.user.role === "project_manager") && (
                                                     <button
                                                         onClick={e => deleteProject(project)}
                                                         className="font-medium text-red-600 dark:text-red-500 hover:underline mx-1"

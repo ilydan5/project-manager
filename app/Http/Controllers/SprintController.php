@@ -81,6 +81,7 @@ class SprintController extends Controller
     public function destroy(Sprint $sprint)
     {
         $name = $sprint->name;
+        $sprint->tasks()->delete();
         $sprint->delete();
         
         return to_route('sprint.index')

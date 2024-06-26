@@ -18,6 +18,7 @@ class UserResource extends JsonResource
             "id" => $this->id,
             "name" => $this->name,
             "email" => $this->email,
+            "role" => $this->role,
             "position_id" => $this->position_id,
             'position' => new PositionResource($this->position),
         ];

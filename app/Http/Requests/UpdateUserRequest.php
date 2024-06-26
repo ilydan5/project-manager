@@ -36,6 +36,10 @@ class UpdateUserRequest extends FormRequest
                 'confirmed',
                 Password::min(8)->letters()->symbols(),
             ],
+            'role' => [
+                'required',
+                Rule::in(['admin', 'project_manager', 'developer'])
+            ],
             'position_id' => ['nullable', 'exists:positions,id']
         ];
     }

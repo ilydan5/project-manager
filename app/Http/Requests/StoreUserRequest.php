@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\Validation\Rule;
 
 class StoreUserRequest extends FormRequest
 {
@@ -29,6 +30,10 @@ class StoreUserRequest extends FormRequest
                 "required",
                 'confirmed',
                 Password::min(8)->letters()->symbols(),
+            ],
+            'role' => [
+                'required',
+                Rule::in(['admin', 'project_manager', 'developer'])
             ],
             'position_id' => ['nullable', 'exists:positions,id']
         ];
